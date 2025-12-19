@@ -1,70 +1,112 @@
 import 'package:flutter/material.dart';
+import 'package:prueba1/Masa.dart';
+import 'package:prueba1/mostrar.dart';
 import 'package:prueba1/paciente.dart';
 import 'package:prueba1/restaurante.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(AppMain2());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AppMain2 extends StatelessWidget {
+  const AppMain2({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: const VistaPrincipal(),
+      debugShowCheckedModeBanner: false,
+      home: NavegacionPage(),
     );
   }
 }
 
-class VistaPrincipal extends StatefulWidget {
-  const VistaPrincipal({super.key});
-
-  @override
-  State<VistaPrincipal> createState() => _VistaPrincipalState();
-}
-
-class _VistaPrincipalState extends State<VistaPrincipal> {
-  bool mostrarInfo = false;
+class NavegacionPage extends StatelessWidget {
+  const NavegacionPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Vista Principal"),
+        title: Text("Prueba 1"),
         actions: [
           IconButton(
-            icon: const Icon(Icons.info),
+            icon: Icon(Icons.info_outline),
             onPressed: () {
-              setState(() {
-                mostrarInfo = !mostrarInfo;
-              });
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return AlertDialog(
+                    title: Text("Ejercicios de Programación"),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("Programador: Bayron Alomoto"),
+                        Text("Carrera: Desarrollo de Software"),
+                      ],
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text("Cerrar"),
+                      ),
+                    ],
+                  );
+                },
+              );
             },
           ),
-          FilledButton(onPressed: ()=>iraRestaurante(context), child: Text("Ir Restaurante")),
-          FilledButton(onPressed: ()=>irPaciente(context), child: Text("Ir Paciente"))
         ],
       ),
       body: Center(
-        child: mostrarInfo
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Text("Ejercicios de Programación"),
-                  Text("Programador: Bayron Alomoto"),
-                  Text("Carrera: Desarrollo de Software"),
-                ],
-              )
-            : const Text("Presiona el botón para ver la información"),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FilledButton(
+              onPressed: () => irRestaurante(context),
+              child: Text("Pantalla 1"),
+            ),
+            SizedBox(height: 20),
+            FilledButton(
+              onPressed: () => irMasa(context),
+              child: Text("Pantalla 2"),
+            ),
+            FilledButton(
+              onPressed: () => irpaciente(context),
+              child: Text("Pantalla 3"),
+            ),
+            FilledButton(
+              onPressed: () => irLista(context),
+              child: Text("Pantalla 4"),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
-void iraRestaurante(context){
-  Navigator.push(context, MaterialPageRoute(builder: (context) => Cuenta(),));
+
+void irRestaurante(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => Restaurante()),
+  );
 }
 
-void irPaciente(context){
-    Navigator.push(context, MaterialPageRoute(builder: (context) => Paciente(),));
-
+void irMasa(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => Masa()),
+  );
+}
+void irLista(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => Mostrar()),
+  );
+}void irpaciente(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => Paciente()),
+  );
 }

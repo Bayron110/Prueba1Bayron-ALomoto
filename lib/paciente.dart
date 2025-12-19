@@ -6,8 +6,14 @@ class Paciente extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
-      body: formulario(),
+
+      appBar: AppBar(title:Text("Paciente")),
+      body: Column(
+        children: [
+       formulario(), 
+       btnMedicina(context),
+        ],
+      ), 
     );
   }
 }
@@ -47,7 +53,7 @@ Widget btnMedicina(BuildContext context){
   );
 }
 
-void calculo(BuildContext context){
+void calculo(context){
   if (tiempo == 0) {
     showDialog(
       context: context,

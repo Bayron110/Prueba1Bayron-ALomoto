@@ -5,31 +5,27 @@ int personas = 1;
 String agregarPropina = "no";
 double porcentajePropina = 0;
 
-class Cuenta extends StatelessWidget {
-  const Cuenta({super.key});
+class Restaurante extends StatelessWidget {
+  const Restaurante({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Cuenta Restaurante")),
-      body: Column(
-        children: [
-          formulario(),
-          btnCalcular(context),
-        ],
+      appBar: AppBar(title: Text("Cuenta Restaurante")),
+      body: Container(
+       decoration:  BoxDecoration(
+      image: DecorationImage(
+        image: AssetImage("assets/img/fondoE2.jpg"),
+        fit: BoxFit.fill,
       ),
+    ),
+        child: Column(children: [formulario(), btnCalcular(context)])),
     );
   }
 }
 
 Widget formulario() {
   return Container(
-    decoration: const BoxDecoration(
-      image: DecorationImage(
-        image: AssetImage("assets/img/fondoE2.jpg"),
-        fit: BoxFit.fill,
-      ),
-    ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -48,7 +44,9 @@ Widget formulario() {
           },
         ),
         TextField(
-          decoration: const InputDecoration(labelText: "¿Agregar propina? (si/no)"),
+          decoration: const InputDecoration(
+            labelText: "¿Agregar propina? (si/no)",
+          ),
           onChanged: (value) {
             agregarPropina = value.toLowerCase();
           },
@@ -65,28 +63,38 @@ Widget formulario() {
   );
 }
 
-Widget btnCalcular(BuildContext context) {
+Widget btnCalcular(context) {
   return ElevatedButton(
     onPressed: () => calculo(context),
     child: const Text("Calcular"),
   );
 }
 
-void calculo(BuildContext context) {
+void calculo(context) {
   double montoPropina = 0;
   double totalPagar = total;
+  double cuota = 0;
 
+  cuota = totalPagar / personas;
   if (agregarPropina == "si") {
     montoPropina = total * porcentajePropina / 100;
     totalPagar = total + montoPropina;
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Resultado"),
+          content: Text("Cuota por persona: $cuota"),
+        );
+      },
+    );
   }
+}
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
 
-  double cuota = totalPagar / personas;
-
-  showDialog(context: context, builder: (context) => AlertDialog(title: const Text("Resultado"),
-      content: Text("Cuota por persona: $cuota"),actions: [TextButton(onPressed: () => Navigator.pop(context),child: const Text("OK"),
-        ),
-      ],
-    ),
-  );
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+  }
 }
